@@ -1,0 +1,9 @@
+{
+  "name": "عمليات نقل - إدارة الحسابات",
+  "short_name": "عمليات نقل",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f6f4",
+  "theme_color": "#12302b",
+  "orientation": "portrait"
+}
