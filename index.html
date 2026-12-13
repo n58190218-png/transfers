@@ -88,7 +88,15 @@ td.n{line-height:1.7}
   
 </style>
 </head>
-<body>
+<body><button id="adminBtn" type="button" style="display:none;">إدارة</button>
+<div id="adminPanel" style="display:none; border:1px solid #ccc; padding:12px; margin-top:10px; border-radius:8px; background:#fff; color:#111;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+    <strong>لوحة الإدارة</strong>
+    <button id="closeAdminBtn" type="button">إغلاق</button>
+  </div>
+  <div id="adminUsersList">جاري التحميل...</div>
+</div>
+  
 <div class="wrap">
 <div class="lb2"><select id="lang" aria-label="Language"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option><option value="ha">Hausa</option></select></div>
 <header class="hero"><h1 data-t="title"></h1></header>
@@ -129,7 +137,90 @@ td.n{line-height:1.7}
 var SB_URL="https://jthzzfvucydldtvjbojr.supabase.co", SB_KEY="sb_publishable_UjlS2N_cCu-aQIpnBl9Alw_Alx6XmzR";
 var sb=supabase.createClient(SB_URL,SB_KEY), $=function(i){return document.getElementById(i)}, qa=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 var data=[], view=1, daysLeft=null, lang="ar";
+async function setupAdminPanel() {
+  const adminBtn = document.getElementById("adminBtn");
+  const adminPanel = document.getElementById("adminPanel");
+  const closeAdminBtn = document.getElementById("closeAdminBtn");
+  const adminUsersList = document.getElementById("adminUsersList");
+  const client = window.sb || (typeof sb !== "undefined" ? sb : null);
 
+  if (!client || !adminBtn || !adminPanel) return;
+
+  const { data: { session } } = await client.auth.getSession();
+  if (!session) {
+    adminBtn.style.display = "none";
+    adminPanel.style.display = "none";
+    return;
+  }
+
+  const { data: isAdmin, error } = await client.rpc("is_admin");
+  if (error || !isAdmin) {
+    adminBtn.style.display = "none";
+    adminPanel.style.display = "none";
+    return;
+  }
+
+  adminBtn.style.display = "inline-block";
+
+  async function renderUsers() {
+    adminUsersList.textContent = "جاري تحميل المستخدمين...";
+    const { data: users, error: listErr } = await client.rpc("admin_list");
+    if (listErr) {
+      adminUsersList.textContent = "خطأ: " + listErr.message;
+      return;
+    }
+    if (!users || !users.length) {
+      adminUsersList.textContent = "لا يوجد مستخدمون.";
+      return;
+    }
+    adminUsersList.innerHTML = users.map((u) => {
+      const untilText = u.active_until
+        ? new Date(u.active_until).toLocaleDateString("ar-EG")
+        : "غير مفعل";
+      return `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 0; border-bottom:1px solid #eee;">
+          <div>
+            <div>${u.email || u.user_id}</div>
+            <small>ينتهي: ${untilText}</small>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" onclick="extendSub('${u.user_id}', 30)">+30 يوم</button>
+            <button type="button" onclick="extendSub('${u.user_id}', 365)">+سنة</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  window.extendSub = async function (userId, days) {
+    const { error: extErr } = await client.rpc("admin_extend", {
+      p_user: userId,
+      p_days: days
+    });
+    if (extErr) {
+      alert("تعذر التمديد: " + extErr.message);
+      return;
+    }
+    await renderUsers();
+  };
+
+  adminBtn.onclick = async () => {
+    const show = adminPanel.style.display === "none";
+    adminPanel.style.display = show ? "block" : "none";
+    if (show) await renderUsers();
+  };
+
+  if (closeAdminBtn) {
+    closeAdminBtn.onclick = () => {
+      adminPanel.style.display = "none";
+    };
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  setTimeout(setupAdminPanel, 500);
+});
+  
 var L={
 ar:{title:"منظّم الحوالات",login:"الدخول",em:"البريد الإلكتروني",pw:"كلمة المرور (6 أحرف على الأقل)",in:"دخول",up:"حساب جديد",trial:"الحساب الجديد يحصل على 7 أيام تجريبية مجانًا.",wall_t:"انتهى اشتراكك",month:"شهريًا",wall_p:"حوالاتك محفوظة وستظهر فور تجديد الاشتراك.",wall_pay:"للدفع عبر NITA أرسل <b dir=\"ltr\">{a}</b> فرنك CFA إلى الرقم <b dir=\"ltr\">91444445</b> ثم أرسل لنا بريد حسابك ليتم تجديد اشتراكك.",out:"خروج",left:"متبقي في اشتراكك {n} يومًا",paste:"الصق رسالة الحوالات هنا",date:"التاريخ",go:"تنظيم الرسالة",print:"طباعة",search:"ابحث باسم المرسل أو المستلم أو الرقم أو التاريخ",cnt:"عدد الحوالات",tam:"مجموع المبالغ",trt:"مجموع المعدلات",cards:"بطاقات",table:"جدول",hint:"الصق رسالة واضغط «تنظيم الرسالة»",nomatch:"لا توجد نتائج مطابقة للبحث",tr:"حوالة",price:"السعر",sender:"المرسل",receiver:"المستلم",num:"الرقم",amount:"المبلغ",rate:"المعدل",dest:"الجهة",datef:"التاريخ",total:"المجموع",nofound:"لم أجد حوالات. تأكد أن الرسالة تحتوي على «المرسل» و«المستلم» و«الرقم».",added:"تمت إضافة {n} حوالة.",savefail:"تعذّر الحفظ. قد يكون اشتراكك انتهى.",loadfail:"تعذّر تحميل الحوالات.",delfail:"تعذّر الحذف.",authfail:"تعذّر الدخول. تأكد من البريد وكلمة المرور.",upfail:"تعذّر إنشاء الحساب: ",upok:"تم إنشاء الحساب. افتح رابط التفعيل في بريدك ثم ادخل.",del:"حذف",pm:"اشتراك شهري",py:"اشتراك سنوي",perm:"فرنك / شهر",pery:"فرنك / سنة",nm:"بعد 7 أيام مجانية",save:"وفّر 2,000 فرنك",ny:"يعادل 833 فرنك شهريًا"},
 fr:{title:"Gestionnaire de transferts",login:"Connexion",em:"E-mail",pw:"Mot de passe (6 caractères min.)",in:"Se connecter",up:"Créer un compte",trial:"Un nouveau compte reçoit 7 jours d’essai gratuits.",wall_t:"Votre abonnement a expiré",month:"mois",wall_p:"Vos transferts sont conservés et réapparaîtront dès le renouvellement.",wall_pay:"Pour payer via NITA, envoyez <b dir=\"ltr\">{a}</b> FCFA au numéro <b dir=\"ltr\">91444445</b>, puis envoyez-nous l’e-mail de votre compte pour renouveler l’abonnement.",out:"Déconnexion",left:"Il reste {n} jour(s) d’abonnement",paste:"Collez ici le message des transferts",date:"Date",go:"Organiser le message",print:"Imprimer",search:"Rechercher par expéditeur, destinataire, numéro ou date",cnt:"Nombre de transferts",tam:"Total des montants",trt:"Total des taux",cards:"Cartes",table:"Tableau",hint:"Collez un message puis appuyez sur « Organiser le message »",nomatch:"Aucun résultat",tr:"Transfert",price:"Prix",sender:"Expéditeur",receiver:"Destinataire",num:"Numéro",amount:"Montant",rate:"Taux",dest:"Destination",datef:"Date",total:"Total",nofound:"Aucun transfert trouvé. Vérifiez que le message contient « Expéditeur », « Destinataire » et « Numéro ».",added:"{n} transfert(s) ajouté(s).",savefail:"Échec de l’enregistrement. Votre abonnement a peut-être expiré.",loadfail:"Échec du chargement.",delfail:"Échec de la suppression.",authfail:"Connexion impossible. Vérifiez l’e-mail et le mot de passe.",upfail:"Création impossible : ",upok:"Compte créé. Ouvrez le lien de confirmation dans votre e-mail, puis connectez-vous.",del:"Supprimer",pm:"Abonnement mensuel",py:"Abonnement annuel",perm:"FCFA / mois",pery:"FCFA / an",nm:"après 7 jours gratuits",save:"Économisez 2 000 FCFA",ny:"soit 833 FCFA par mois"},
