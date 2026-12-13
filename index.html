@@ -127,7 +127,20 @@ td.n{line-height:1.7}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.109.0"></script>
 <script>
 var SB_URL="https://jthzzfvucydldtvjbojr.supabase.co", SB_KEY="sb_publishable_UjlS2N_cCu-aQIpnBl9Alw_Alx6XmzR";
-var sb=supabase.createClient(SB_URL,SB_KEY), $=function(i){return document.getElementById(i)}, qa=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+/* يحذف أي حرف غير لاتيني من ترويسات الطلب، فبعض الأجهزة العربية تُدخل نصًا في الترويسة فيفشل fetch */
+function cleanFetch(url,opts){
+  opts=opts||{};
+  if(opts.headers){
+    var h=opts.headers,out={};
+    if(typeof Headers!=="undefined"&&h instanceof Headers){h.forEach(function(v,k){out[k]=v})}
+    else if(Array.isArray(h)){h.forEach(function(p){out[p[0]]=p[1]})}
+    else{out=Object.assign({},h)}
+    Object.keys(out).forEach(function(k){out[k]=String(out[k]).replace(/[^\x00-\xFF]/g,"")});
+    opts=Object.assign({},opts,{headers:out});
+  }
+  return fetch(url,opts);
+}
+var sb=supabase.createClient(SB_URL,SB_KEY,{global:{fetch:cleanFetch}}), $=function(i){return document.getElementById(i)}, qa=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 var data=[], view=1, daysLeft=null, lang="ar";
 
 var L={
