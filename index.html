@@ -5,18 +5,8 @@
 <title>منظّم الحوالات</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
-  <link rel="manifest" href="manifest.json">
-  
+<link rel="manifest" href="manifest.json">
 <style>
-  .plans-container{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;direction:rtl}
-.plan-card{position:relative;border:2px solid #d1dbd6;border-radius:12px;padding:16px 12px;text-align:center;background:#fff;cursor:pointer;transition:.2s}
-.plan-card.active{border-color:#12302b;background:#f3f6f4;box-shadow:0 4px 10px rgba(18,48,43,.12)}
-.save-badge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#16a34a;color:#fff;font-size:11px;font-weight:bold;padding:2px 10px;border-radius:20px;white-space:nowrap}
-.plan-title{font-size:15px;font-weight:bold;color:#12302b;margin-bottom:6px}
-.plan-price{font-size:20px;font-weight:800;color:#12302b}
-.plan-price span{font-size:12px;font-weight:normal;color:#556b64}
-.plan-note{font-size:11px;color:#556b64;margin-top:6px}
-  
 :root{--bg:#f3f6f4;--card:#fff;--ink:#12302b;--mute:#6b7f7a;--line:#dbe5e1;--brand:#0f6b5c;--bi:#fff;--gold:#e0a82e;--c1:#0f6b5c;--c2:#b4541c;--c3:#2a5fb0;--c4:#8a6a00;--c5:#7b3fa0;--c6:#b0243f}
 @media (prefers-color-scheme:dark){:root{--bg:#0e1a18;--card:#162623;--ink:#e6f1ee;--mute:#92aaa4;--line:#27403b;--brand:#3fb8a2;--bi:#06201b;--c1:#3fb8a2;--c2:#f0935a;--c3:#7ca6ee;--c4:#e2bf45;--c5:#c392e3;--c6:#f07a92}}
 *{box-sizing:border-box}
@@ -78,18 +68,18 @@ td.n{line-height:1.7}
 [dir=ltr] .gold{box-shadow:4px 4px 0 var(--gold)}
 [dir=ltr] .vl.n{text-align:left}
 @media print{.lb2{display:none!important}.tot{box-shadow:none}}
-  .plans-container{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;direction:rtl}
-.plan-card{position:relative;border:2px solid #d1dbd6;border-radius:12px;padding:16px 12px;text-align:center;background:#fff;cursor:pointer;transition:.2s}
-.plan-card.active{border-color:#12302b;background:#f3f6f4;box-shadow:0 4px 10px rgba(18,48,43,.12)}
-.save-badge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#16a34a;color:#fff;font-size:11px;font-weight:bold;padding:2px 10px;border-radius:20px;white-space:nowrap}
-.plan-title{font-size:15px;font-weight:bold;color:#12302b;margin-bottom:6px}
-.plan-price{font-size:20px;font-weight:800;color:#12302b}
-.plan-price span{font-size:12px;font-weight:normal;color:#556b64}
-.plan-note{font-size:11px;color:#556b64;margin-top:6px}
-  
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 10px}
+.plan-card{position:relative;border:2px solid var(--ink);background:var(--card);padding:18px 10px 12px;text-align:center;cursor:pointer}
+.plan-card.active{background:var(--bg);border-color:var(--brand);box-shadow:-4px 4px 0 var(--gold)}
+[dir=ltr] .plan-card.active{box-shadow:4px 4px 0 var(--gold)}
+.save-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--gold);color:#222;font-size:12px;font-weight:700;padding:2px 10px;white-space:nowrap}
+.plan-title{font-size:15px;font-weight:700}
+.plan-price b{font-size:24px;color:var(--brand)}
+.plan-price span,.plan-note{font-size:12px;color:var(--mute)}
+.plan-note{margin-top:4px}
+@media print{.plans{display:none!important}}
 </style>
 </head>
-  
 <body>
 <div class="wrap">
 <div class="lb2"><select id="lang" aria-label="Language"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option><option value="ha">Hausa</option></select></div>
@@ -99,31 +89,16 @@ td.n{line-height:1.7}
   <h2 data-t="login"></h2>
   <input id="em" type="email" data-tp="em" autocomplete="email">
   <input id="pw" type="password" data-tp="pw" autocomplete="current-password">
-  <div class="plans-container">
-  <div class="plan-card active" onclick="selectPlan('monthly', 1000, this)">
-    <div class="plan-title">اشتراك شهري</div>
-    <div class="plan-price">1,000 <span>فرنك / شهر</span></div>
-    <div class="plan-note">بعد 7 أيام مجانية</div>
-  </div>
-  <div class="plan-card" onclick="selectPlan('yearly', 10000, this)">
-    <span class="save-badge">وفّر 2,000 فرنك</span>
-    <div class="plan-title">اشتراك سنوي</div>
-    <div class="plan-price">10,000 <span>فرنك / سنة</span></div>
-    <div class="plan-note">يعادل 833 فرنك شهريًا</div>
-  </div>
-</div>
-<input type="hidden" id="selectedPlan" value="monthly">
-<input type="hidden" id="selectedAmount" value="1000">
-  
+  <div id="plansA" class="plans"></div>
   <div class="row"><button id="in" class="grow gold" data-t="in"></button><button id="up" class="sec" data-t="up"></button></div>
   <div class="msg" id="amsg" role="status" data-t="trial"></div>
 </section>
 
 <section id="wall" class="hide panel">
   <h2 data-t="wall_t"></h2>
-  <div class="pr"><b dir="ltr">1 000</b> CFA / <span data-t="month"></span></div>
+  <div id="plansW" class="plans"></div>
   <p data-t="wall_p"></p>
-  <p data-t="wall_pay"></p>
+  <p id="wpay"></p>
   <div class="row"><button id="out2" class="sec" data-t="out"></button></div>
 </section>
 
@@ -148,10 +123,10 @@ var sb=supabase.createClient(SB_URL,SB_KEY), $=function(i){return document.getEl
 var data=[], view=1, daysLeft=null, lang="ar";
 
 var L={
-ar:{title:"منظّم الحوالات",login:"الدخول",em:"البريد الإلكتروني",pw:"كلمة المرور (6 أحرف على الأقل)",in:"دخول",up:"حساب جديد",trial:"الحساب الجديد يحصل على 7 أيام تجريبية مجانًا.",wall_t:"انتهى اشتراكك",month:"شهريًا",wall_p:"حوالاتك محفوظة وستظهر فور تجديد الاشتراك.",wall_pay:"للدفع عبر NITA أرسل <b dir=\"ltr\">1 000</b> فرنك CFA إلى الرقم <b dir=\"ltr\">91444445</b> ثم أرسل لنا بريد حسابك ليتم تجديد اشتراكك.",out:"خروج",left:"متبقي في اشتراكك {n} يومًا",paste:"الصق رسالة الحوالات هنا",date:"التاريخ",go:"تنظيم الرسالة",print:"طباعة",search:"ابحث باسم المرسل أو المستلم أو الرقم أو التاريخ",cnt:"عدد الحوالات",tam:"مجموع المبالغ",trt:"مجموع المعدلات",cards:"بطاقات",table:"جدول",hint:"الصق رسالة واضغط «تنظيم الرسالة»",nomatch:"لا توجد نتائج مطابقة للبحث",tr:"حوالة",price:"السعر",sender:"المرسل",receiver:"المستلم",num:"الرقم",amount:"المبلغ",rate:"المعدل",dest:"الجهة",datef:"التاريخ",total:"المجموع",nofound:"لم أجد حوالات. تأكد أن الرسالة تحتوي على «المرسل» و«المستلم» و«الرقم».",added:"تمت إضافة {n} حوالة.",savefail:"تعذّر الحفظ. قد يكون اشتراكك انتهى.",loadfail:"تعذّر تحميل الحوالات.",delfail:"تعذّر الحذف.",authfail:"تعذّر الدخول. تأكد من البريد وكلمة المرور.",upfail:"تعذّر إنشاء الحساب: ",upok:"تم إنشاء الحساب. افتح رابط التفعيل في بريدك ثم ادخل.",del:"حذف"},
-fr:{title:"Gestionnaire de transferts",login:"Connexion",em:"E-mail",pw:"Mot de passe (6 caractères min.)",in:"Se connecter",up:"Créer un compte",trial:"Un nouveau compte reçoit 7 jours d’essai gratuits.",wall_t:"Votre abonnement a expiré",month:"mois",wall_p:"Vos transferts sont conservés et réapparaîtront dès le renouvellement.",wall_pay:"Pour payer via NITA, envoyez <b dir=\"ltr\">1 000</b> FCFA au numéro <b dir=\"ltr\">91444445</b>, puis envoyez-nous l’e-mail de votre compte pour renouveler l’abonnement.",out:"Déconnexion",left:"Il reste {n} jour(s) d’abonnement",paste:"Collez ici le message des transferts",date:"Date",go:"Organiser le message",print:"Imprimer",search:"Rechercher par expéditeur, destinataire, numéro ou date",cnt:"Nombre de transferts",tam:"Total des montants",trt:"Total des taux",cards:"Cartes",table:"Tableau",hint:"Collez un message puis appuyez sur « Organiser le message »",nomatch:"Aucun résultat",tr:"Transfert",price:"Prix",sender:"Expéditeur",receiver:"Destinataire",num:"Numéro",amount:"Montant",rate:"Taux",dest:"Destination",datef:"Date",total:"Total",nofound:"Aucun transfert trouvé. Vérifiez que le message contient « Expéditeur », « Destinataire » et « Numéro ».",added:"{n} transfert(s) ajouté(s).",savefail:"Échec de l’enregistrement. Votre abonnement a peut-être expiré.",loadfail:"Échec du chargement.",delfail:"Échec de la suppression.",authfail:"Connexion impossible. Vérifiez l’e-mail et le mot de passe.",upfail:"Création impossible : ",upok:"Compte créé. Ouvrez le lien de confirmation dans votre e-mail, puis connectez-vous.",del:"Supprimer"},
-en:{title:"Transfer Organizer",login:"Sign in",em:"Email",pw:"Password (at least 6 characters)",in:"Sign in",up:"New account",trial:"A new account gets a free 7-day trial.",wall_t:"Your subscription has expired",month:"month",wall_p:"Your transfers are saved and will reappear once you renew.",wall_pay:"To pay via NITA, send <b dir=\"ltr\">1 000</b> CFA to the number <b dir=\"ltr\">91444445</b>, then send us your account email to renew your subscription.",out:"Sign out",left:"{n} day(s) left in your subscription",paste:"Paste the transfers message here",date:"Date",go:"Organize message",print:"Print",search:"Search by sender, receiver, number or date",cnt:"Number of transfers",tam:"Total amounts",trt:"Total rates",cards:"Cards",table:"Table",hint:"Paste a message and tap “Organize message”",nomatch:"No matching results",tr:"Transfer",price:"Price",sender:"Sender",receiver:"Receiver",num:"Number",amount:"Amount",rate:"Rate",dest:"Destination",datef:"Date",total:"Total",nofound:"No transfers found. Make sure the message contains “Sender”, “Receiver” and “Number”.",added:"{n} transfer(s) added.",savefail:"Could not save. Your subscription may have expired.",loadfail:"Could not load transfers.",delfail:"Could not delete.",authfail:"Could not sign in. Check your email and password.",upfail:"Could not create account: ",upok:"Account created. Open the confirmation link in your email, then sign in.",del:"Delete"},
-ha:{title:"Mai tsara Aikawa",login:"Shiga",em:"Imel",pw:"Kalmar sirri (haruffa 6 ko fiye)",in:"Shiga",up:"Buɗe asusu",trial:"Sabon asusu yana samun kwana 7 na gwaji kyauta.",wall_t:"Biyan kuɗin ka ya ƙare",month:"wata",wall_p:"Aikawarka tana nan kuma za ta bayyana idan ka sabunta.",wall_pay:"Don biya ta NITA, aika <b dir=\"ltr\">1 000</b> CFA zuwa lamba <b dir=\"ltr\">91444445</b>, sannan ka aiko mana da imel ɗin asusunka don sabunta biyan.",out:"Fita",left:"Saura kwana {n} a biyan kuɗin ka",paste:"Liƙa saƙon aikawa a nan",date:"Kwanan wata",go:"Tsara saƙon",print:"Buga",search:"Bincika da suna, lamba ko kwanan wata",cnt:"Adadin aikawa",tam:"Jimillar kuɗi",trt:"Jimillar ƙima",cards:"Katuna",table:"Tebur",hint:"Liƙa saƙo sannan ka danna “Tsara saƙon”",nomatch:"Ba a sami sakamako ba",tr:"Aikawa",price:"Farashi",sender:"Mai aikawa",receiver:"Mai karɓa",num:"Lamba",amount:"Kuɗi",rate:"Ƙima",dest:"Wuri",datef:"Kwanan wata",total:"Jimilla",nofound:"Ba a sami aikawa ba. Tabbatar saƙon yana ɗauke da “Mai aikawa”, “Mai karɓa” da “Lamba”.",added:"An ƙara aikawa {n}.",savefail:"Ba a iya ajiyewa ba. Wataƙila biyan kuɗin ka ya ƙare.",loadfail:"Ba a iya lodawa ba.",delfail:"Ba a iya gogewa ba.",authfail:"Ba a iya shiga ba. Duba imel da kalmar sirri.",upfail:"Ba a iya buɗe asusu ba: ",upok:"An buɗe asusu. Buɗe hanyar tabbatarwa a imel ɗinka sannan ka shiga.",del:"Goge"}
+ar:{title:"منظّم الحوالات",login:"الدخول",em:"البريد الإلكتروني",pw:"كلمة المرور (6 أحرف على الأقل)",in:"دخول",up:"حساب جديد",trial:"الحساب الجديد يحصل على 7 أيام تجريبية مجانًا.",wall_t:"انتهى اشتراكك",month:"شهريًا",wall_p:"حوالاتك محفوظة وستظهر فور تجديد الاشتراك.",wall_pay:"للدفع عبر NITA أرسل <b dir=\"ltr\">{a}</b> فرنك CFA إلى الرقم <b dir=\"ltr\">91444445</b> ثم أرسل لنا بريد حسابك ليتم تجديد اشتراكك.",out:"خروج",left:"متبقي في اشتراكك {n} يومًا",paste:"الصق رسالة الحوالات هنا",date:"التاريخ",go:"تنظيم الرسالة",print:"طباعة",search:"ابحث باسم المرسل أو المستلم أو الرقم أو التاريخ",cnt:"عدد الحوالات",tam:"مجموع المبالغ",trt:"مجموع المعدلات",cards:"بطاقات",table:"جدول",hint:"الصق رسالة واضغط «تنظيم الرسالة»",nomatch:"لا توجد نتائج مطابقة للبحث",tr:"حوالة",price:"السعر",sender:"المرسل",receiver:"المستلم",num:"الرقم",amount:"المبلغ",rate:"المعدل",dest:"الجهة",datef:"التاريخ",total:"المجموع",nofound:"لم أجد حوالات. تأكد أن الرسالة تحتوي على «المرسل» و«المستلم» و«الرقم».",added:"تمت إضافة {n} حوالة.",savefail:"تعذّر الحفظ. قد يكون اشتراكك انتهى.",loadfail:"تعذّر تحميل الحوالات.",delfail:"تعذّر الحذف.",authfail:"تعذّر الدخول. تأكد من البريد وكلمة المرور.",upfail:"تعذّر إنشاء الحساب: ",upok:"تم إنشاء الحساب. افتح رابط التفعيل في بريدك ثم ادخل.",del:"حذف",pm:"اشتراك شهري",py:"اشتراك سنوي",perm:"فرنك / شهر",pery:"فرنك / سنة",nm:"بعد 7 أيام مجانية",save:"وفّر 2,000 فرنك",ny:"يعادل 833 فرنك شهريًا"},
+fr:{title:"Gestionnaire de transferts",login:"Connexion",em:"E-mail",pw:"Mot de passe (6 caractères min.)",in:"Se connecter",up:"Créer un compte",trial:"Un nouveau compte reçoit 7 jours d’essai gratuits.",wall_t:"Votre abonnement a expiré",month:"mois",wall_p:"Vos transferts sont conservés et réapparaîtront dès le renouvellement.",wall_pay:"Pour payer via NITA, envoyez <b dir=\"ltr\">{a}</b> FCFA au numéro <b dir=\"ltr\">91444445</b>, puis envoyez-nous l’e-mail de votre compte pour renouveler l’abonnement.",out:"Déconnexion",left:"Il reste {n} jour(s) d’abonnement",paste:"Collez ici le message des transferts",date:"Date",go:"Organiser le message",print:"Imprimer",search:"Rechercher par expéditeur, destinataire, numéro ou date",cnt:"Nombre de transferts",tam:"Total des montants",trt:"Total des taux",cards:"Cartes",table:"Tableau",hint:"Collez un message puis appuyez sur « Organiser le message »",nomatch:"Aucun résultat",tr:"Transfert",price:"Prix",sender:"Expéditeur",receiver:"Destinataire",num:"Numéro",amount:"Montant",rate:"Taux",dest:"Destination",datef:"Date",total:"Total",nofound:"Aucun transfert trouvé. Vérifiez que le message contient « Expéditeur », « Destinataire » et « Numéro ».",added:"{n} transfert(s) ajouté(s).",savefail:"Échec de l’enregistrement. Votre abonnement a peut-être expiré.",loadfail:"Échec du chargement.",delfail:"Échec de la suppression.",authfail:"Connexion impossible. Vérifiez l’e-mail et le mot de passe.",upfail:"Création impossible : ",upok:"Compte créé. Ouvrez le lien de confirmation dans votre e-mail, puis connectez-vous.",del:"Supprimer",pm:"Abonnement mensuel",py:"Abonnement annuel",perm:"FCFA / mois",pery:"FCFA / an",nm:"après 7 jours gratuits",save:"Économisez 2 000 FCFA",ny:"soit 833 FCFA par mois"},
+en:{title:"Transfer Organizer",login:"Sign in",em:"Email",pw:"Password (at least 6 characters)",in:"Sign in",up:"New account",trial:"A new account gets a free 7-day trial.",wall_t:"Your subscription has expired",month:"month",wall_p:"Your transfers are saved and will reappear once you renew.",wall_pay:"To pay via NITA, send <b dir=\"ltr\">{a}</b> CFA to the number <b dir=\"ltr\">91444445</b>, then send us your account email to renew your subscription.",out:"Sign out",left:"{n} day(s) left in your subscription",paste:"Paste the transfers message here",date:"Date",go:"Organize message",print:"Print",search:"Search by sender, receiver, number or date",cnt:"Number of transfers",tam:"Total amounts",trt:"Total rates",cards:"Cards",table:"Table",hint:"Paste a message and tap “Organize message”",nomatch:"No matching results",tr:"Transfer",price:"Price",sender:"Sender",receiver:"Receiver",num:"Number",amount:"Amount",rate:"Rate",dest:"Destination",datef:"Date",total:"Total",nofound:"No transfers found. Make sure the message contains “Sender”, “Receiver” and “Number”.",added:"{n} transfer(s) added.",savefail:"Could not save. Your subscription may have expired.",loadfail:"Could not load transfers.",delfail:"Could not delete.",authfail:"Could not sign in. Check your email and password.",upfail:"Could not create account: ",upok:"Account created. Open the confirmation link in your email, then sign in.",del:"Delete",pm:"Monthly plan",py:"Yearly plan",perm:"CFA / month",pery:"CFA / year",nm:"after 7 free days",save:"Save 2,000 CFA",ny:"about 833 CFA per month"},
+ha:{title:"Mai tsara Aikawa",login:"Shiga",em:"Imel",pw:"Kalmar sirri (haruffa 6 ko fiye)",in:"Shiga",up:"Buɗe asusu",trial:"Sabon asusu yana samun kwana 7 na gwaji kyauta.",wall_t:"Biyan kuɗin ka ya ƙare",month:"wata",wall_p:"Aikawarka tana nan kuma za ta bayyana idan ka sabunta.",wall_pay:"Don biya ta NITA, aika <b dir=\"ltr\">{a}</b> CFA zuwa lamba <b dir=\"ltr\">91444445</b>, sannan ka aiko mana da imel ɗin asusunka don sabunta biyan.",out:"Fita",left:"Saura kwana {n} a biyan kuɗin ka",paste:"Liƙa saƙon aikawa a nan",date:"Kwanan wata",go:"Tsara saƙon",print:"Buga",search:"Bincika da suna, lamba ko kwanan wata",cnt:"Adadin aikawa",tam:"Jimillar kuɗi",trt:"Jimillar ƙima",cards:"Katuna",table:"Tebur",hint:"Liƙa saƙo sannan ka danna “Tsara saƙon”",nomatch:"Ba a sami sakamako ba",tr:"Aikawa",price:"Farashi",sender:"Mai aikawa",receiver:"Mai karɓa",num:"Lamba",amount:"Kuɗi",rate:"Ƙima",dest:"Wuri",datef:"Kwanan wata",total:"Jimilla",nofound:"Ba a sami aikawa ba. Tabbatar saƙon yana ɗauke da “Mai aikawa”, “Mai karɓa” da “Lamba”.",added:"An ƙara aikawa {n}.",savefail:"Ba a iya ajiyewa ba. Wataƙila biyan kuɗin ka ya ƙare.",loadfail:"Ba a iya lodawa ba.",delfail:"Ba a iya gogewa ba.",authfail:"Ba a iya shiga ba. Duba imel da kalmar sirri.",upfail:"Ba a iya buɗe asusu ba: ",upok:"An buɗe asusu. Buɗe hanyar tabbatarwa a imel ɗinka sannan ka shiga.",del:"Goge",pm:"Biyan wata-wata",py:"Biyan shekara",perm:"CFA / wata",pery:"CFA / shekara",nm:"bayan kwana 7 kyauta",save:"Ajiye CFA 2,000",ny:"kusan CFA 833 a wata"}
 };
 function t(k,n){var s=(L[lang]&&L[lang][k])||L.ar[k]||k;return n!=null?s.replace("{n}",n):s}
 
@@ -215,10 +190,15 @@ function cell(r,f){
 function show(id){["auth","wall","app"].forEach(function(x){$(x).classList.toggle("hide",x!==id)})}
 function setDays(){$("days").textContent=daysLeft==null?"":t("left",daysLeft)}
 
+var plan="monthly";try{plan=localStorage.getItem("plan")==="yearly"?"yearly":"monthly"}catch(e){}
+function plansHTML(){var m=plan==="monthly";return '<div class="plan-card'+(m?" active":"")+'" data-plan="monthly"><div class="plan-title">'+t("pm")+'</div><div class="plan-price"><b dir="ltr">1,000</b> <span>'+t("perm")+'</span></div><div class="plan-note">'+t("nm")+'</div></div><div class="plan-card'+(m?"":" active")+'" data-plan="yearly"><span class="save-badge">'+t("save")+'</span><div class="plan-title">'+t("py")+'</div><div class="plan-price"><b dir="ltr">10,000</b> <span>'+t("pery")+'</span></div><div class="plan-note">'+t("ny")+'</div></div>'}
+function setPlan(p){plan=p;try{localStorage.setItem("plan",p)}catch(e){}applyLang()}
+document.addEventListener("click",function(e){var c=e.target.closest&&e.target.closest(".plan-card");if(c)setPlan(c.getAttribute("data-plan"))});
 function applyLang(){
   var d=document.documentElement;d.lang=lang;d.dir=lang==="ar"?"rtl":"ltr";document.title=t("title");
   qa("[data-t]").forEach(function(e){e.innerHTML=t(e.getAttribute("data-t"))});
   qa("[data-tp]").forEach(function(e){e.placeholder=t(e.getAttribute("data-tp"))});
+  $("plansA").innerHTML=plansHTML();$("plansW").innerHTML=plansHTML();$("wpay").innerHTML=t("wall_pay").replace("{a}",plan==="yearly"?"10 000":"1 000");
   $("lang").value=lang;setDays();render();
 }
 
@@ -307,18 +287,5 @@ $("lang").onchange=function(){lang=this.value;try{localStorage.setItem("lang",la
 })();
 boot();
 </script>
-  <script>
-  function selectPlan(planType, amount, element) {
-    document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('active'));
-    element.classList.add('active');
-    document.getElementById('selectedPlan').value = planType;
-    document.getElementById('selectedAmount').value = amount;
-    localStorage.setItem('user_plan', JSON.stringify({ plan: planType, price: amount }));
-  }
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js');
-  }
-  </script>
-  
 </body>
 </html>
