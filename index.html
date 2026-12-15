@@ -69,6 +69,7 @@ td.n{line-height:1.7}
 [dir=ltr] .vl.n{text-align:left}
 @media print{.lb2{display:none!important}.tot{box-shadow:none}}
 .ln button{padding:8px 14px;margin-inline-end:8px}
+.fl{display:block;margin-top:12px;font-weight:700;font-size:14px;color:var(--mute)}
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 10px}
 .plan-card{position:relative;border:2px solid var(--ink);background:var(--card);padding:18px 10px 12px;text-align:center;cursor:pointer}
 .plan-card.active{background:var(--bg);border-color:var(--brand);box-shadow:-4px 4px 0 var(--gold)}
@@ -122,6 +123,20 @@ td.n{line-height:1.7}
   <div class="msg" id="amsg2" role="status"></div>
   <div id="alist"></div>
 </section>
+
+<section id="edt" class="hide panel">
+  <h2 data-t="edit"></h2>
+  <label class="fl" for="e_sender" data-t="sender"></label><input id="e_sender">
+  <label class="fl" for="e_receiver" data-t="receiver"></label><input id="e_receiver">
+  <label class="fl" for="e_num" data-t="num"></label><input id="e_num">
+  <label class="fl" for="e_amount" data-t="amount"></label><input id="e_amount">
+  <label class="fl" for="e_rate" data-t="rate"></label><input id="e_rate">
+  <label class="fl" for="e_price" data-t="price"></label><input id="e_price">
+  <label class="fl" for="e_dest" data-t="dest"></label><input id="e_dest">
+  <label class="fl" for="e_date" data-t="datef"></label><input id="e_date" type="date">
+  <div class="row"><button id="e_save" class="grow gold" data-t="save"></button><button id="e_cancel" class="sec" data-t="cancel"></button></div>
+  <div class="msg" id="emsg" role="status"></div>
+</section>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.109.0"></script>
@@ -144,9 +159,9 @@ var sb=supabase.createClient(SB_URL,SB_KEY,{global:{fetch:cleanFetch}}), $=funct
 var data=[], view=1, daysLeft=null, lang="ar";
 
 var L={
-ar:{title:"منظّم الحوالات",login:"الدخول",em:"البريد الإلكتروني",pw:"كلمة المرور (6 أحرف على الأقل)",in:"دخول",up:"حساب جديد",trial:"الحساب الجديد يحصل على 7 أيام تجريبية مجانًا.",wall_t:"انتهى اشتراكك",month:"شهريًا",wall_p:"حوالاتك محفوظة وستظهر فور تجديد الاشتراك.",wall_pay:"للدفع عبر NITA أرسل <b dir=\"ltr\">{a}</b> فرنك CFA إلى الرقم <b dir=\"ltr\">91444445</b> ثم أرسل لنا بريد حسابك ليتم تجديد اشتراكك.",out:"خروج",left:"متبقي في اشتراكك {n} يومًا",paste:"الصق رسالة الحوالات هنا",date:"التاريخ",go:"تنظيم الرسالة",print:"طباعة",search:"ابحث باسم المرسل أو المستلم أو الرقم أو التاريخ",cnt:"عدد الحوالات",tam:"مجموع المبالغ",trt:"مجموع المعدلات",cards:"بطاقات",table:"جدول",hint:"الصق رسالة واضغط «تنظيم الرسالة»",nomatch:"لا توجد نتائج مطابقة للبحث",tr:"حوالة",price:"السعر",sender:"المرسل",receiver:"المستلم",num:"الرقم",amount:"المبلغ",rate:"المعدل",dest:"الجهة",datef:"التاريخ",total:"المجموع",nofound:"لم أجد حوالات. تأكد أن الرسالة تحتوي على «المرسل» و«المستلم» و«الرقم».",added:"تمت إضافة {n} حوالة.",savefail:"تعذّر الحفظ. قد يكون اشتراكك انتهى.",loadfail:"تعذّر تحميل الحوالات.",delfail:"تعذّر الحذف.",authfail:"تعذّر الدخول. تأكد من البريد وكلمة المرور.",upfail:"تعذّر إنشاء الحساب: ",upok:"تم إنشاء الحساب. افتح رابط التفعيل في بريدك ثم ادخل.",del:"حذف",pm:"اشتراك شهري",py:"اشتراك سنوي",perm:"فرنك / شهر",pery:"فرنك / سنة",nm:"بعد 7 أيام مجانية",save:"وفّر 2,000 فرنك",ny:"يعادل 833 فرنك شهريًا",adm_btn:"إدارة",back:"رجوع",adm_t:"المشتركون",adm_s:"ابحث ببريد المشترك",adm_err:"تعذّر الطلب. تأكد أنك مدير.",adm_left:"متبقي {n} يومًا",adm_exp:"منتهٍ",adm_ok:"تم التجديد.",adm_30:"+30 يومًا",adm_365:"+365 يومًا",adm_n:"المشتركون: {n}",fixn:"⚠ {n} مبلغ صُحّح تلقائيًا (كُتب بلا فاصلة عشرية) بالاعتماد على السعر والمعدل."},
-fr:{title:"Gestionnaire de transferts",login:"Connexion",em:"E-mail",pw:"Mot de passe (6 caractères min.)",in:"Se connecter",up:"Créer un compte",trial:"Un nouveau compte reçoit 7 jours d’essai gratuits.",wall_t:"Votre abonnement a expiré",month:"mois",wall_p:"Vos transferts sont conservés et réapparaîtront dès le renouvellement.",wall_pay:"Pour payer via NITA, envoyez <b dir=\"ltr\">{a}</b> FCFA au numéro <b dir=\"ltr\">91444445</b>, puis envoyez-nous l’e-mail de votre compte pour renouveler l’abonnement.",out:"Déconnexion",left:"Il reste {n} jour(s) d’abonnement",paste:"Collez ici le message des transferts",date:"Date",go:"Organiser le message",print:"Imprimer",search:"Rechercher par expéditeur, destinataire, numéro ou date",cnt:"Nombre de transferts",tam:"Total des montants",trt:"Total des taux",cards:"Cartes",table:"Tableau",hint:"Collez un message puis appuyez sur « Organiser le message »",nomatch:"Aucun résultat",tr:"Transfert",price:"Prix",sender:"Expéditeur",receiver:"Destinataire",num:"Numéro",amount:"Montant",rate:"Taux",dest:"Destination",datef:"Date",total:"Total",nofound:"Aucun transfert trouvé. Vérifiez que le message contient « Expéditeur », « Destinataire » et « Numéro ».",added:"{n} transfert(s) ajouté(s).",savefail:"Échec de l’enregistrement. Votre abonnement a peut-être expiré.",loadfail:"Échec du chargement.",delfail:"Échec de la suppression.",authfail:"Connexion impossible. Vérifiez l’e-mail et le mot de passe.",upfail:"Création impossible : ",upok:"Compte créé. Ouvrez le lien de confirmation dans votre e-mail, puis connectez-vous.",del:"Supprimer",pm:"Abonnement mensuel",py:"Abonnement annuel",perm:"FCFA / mois",pery:"FCFA / an",nm:"après 7 jours gratuits",save:"Économisez 2 000 FCFA",ny:"soit 833 FCFA par mois",fixn:"⚠ {n} montant(s) corrigé(s) automatiquement (écrits sans virgule) d’après le prix et le taux."},
-en:{title:"Transfer Organizer",login:"Sign in",em:"Email",pw:"Password (at least 6 characters)",in:"Sign in",up:"New account",trial:"A new account gets a free 7-day trial.",wall_t:"Your subscription has expired",month:"month",wall_p:"Your transfers are saved and will reappear once you renew.",wall_pay:"To pay via NITA, send <b dir=\"ltr\">{a}</b> CFA to the number <b dir=\"ltr\">91444445</b>, then send us your account email to renew your subscription.",out:"Sign out",left:"{n} day(s) left in your subscription",paste:"Paste the transfers message here",date:"Date",go:"Organize message",print:"Print",search:"Search by sender, receiver, number or date",cnt:"Number of transfers",tam:"Total amounts",trt:"Total rates",cards:"Cards",table:"Table",hint:"Paste a message and tap “Organize message”",nomatch:"No matching results",tr:"Transfer",price:"Price",sender:"Sender",receiver:"Receiver",num:"Number",amount:"Amount",rate:"Rate",dest:"Destination",datef:"Date",total:"Total",nofound:"No transfers found. Make sure the message contains “Sender”, “Receiver” and “Number”.",added:"{n} transfer(s) added.",savefail:"Could not save. Your subscription may have expired.",loadfail:"Could not load transfers.",delfail:"Could not delete.",authfail:"Could not sign in. Check your email and password.",upfail:"Could not create account: ",upok:"Account created. Open the confirmation link in your email, then sign in.",del:"Delete",pm:"Monthly plan",py:"Yearly plan",perm:"CFA / month",pery:"CFA / year",nm:"after 7 free days",save:"Save 2,000 CFA",ny:"about 833 CFA per month",fixn:"⚠ {n} amount(s) auto-corrected (written without a decimal point) using the price and rate."},
+ar:{title:"منظّم الحوالات",login:"الدخول",em:"البريد الإلكتروني",pw:"كلمة المرور (6 أحرف على الأقل)",in:"دخول",up:"حساب جديد",trial:"الحساب الجديد يحصل على 7 أيام تجريبية مجانًا.",wall_t:"انتهى اشتراكك",month:"شهريًا",wall_p:"حوالاتك محفوظة وستظهر فور تجديد الاشتراك.",wall_pay:"للدفع عبر NITA أرسل <b dir=\"ltr\">{a}</b> فرنك CFA إلى الرقم <b dir=\"ltr\">91444445</b> ثم أرسل لنا بريد حسابك ليتم تجديد اشتراكك.",out:"خروج",left:"متبقي في اشتراكك {n} يومًا",paste:"الصق رسالة الحوالات هنا",date:"التاريخ",go:"تنظيم الرسالة",print:"طباعة",search:"ابحث باسم المرسل أو المستلم أو الرقم أو التاريخ",cnt:"عدد الحوالات",tam:"مجموع المبالغ",trt:"مجموع المعدلات",cards:"بطاقات",table:"جدول",hint:"الصق رسالة واضغط «تنظيم الرسالة»",nomatch:"لا توجد نتائج مطابقة للبحث",tr:"حوالة",price:"السعر",sender:"المرسل",receiver:"المستلم",num:"الرقم",amount:"المبلغ",rate:"المعدل",dest:"الجهة",datef:"التاريخ",total:"المجموع",nofound:"لم أجد حوالات. تأكد أن الرسالة تحتوي على «المرسل» و«المستلم» و«الرقم».",added:"تمت إضافة {n} حوالة.",savefail:"تعذّر الحفظ. قد يكون اشتراكك انتهى.",loadfail:"تعذّر تحميل الحوالات.",delfail:"تعذّر الحذف.",authfail:"تعذّر الدخول. تأكد من البريد وكلمة المرور.",upfail:"تعذّر إنشاء الحساب: ",upok:"تم إنشاء الحساب. افتح رابط التفعيل في بريدك ثم ادخل.",del:"حذف",pm:"اشتراك شهري",py:"اشتراك سنوي",perm:"فرنك / شهر",pery:"فرنك / سنة",nm:"بعد 7 أيام مجانية",save:"وفّر 2,000 فرنك",ny:"يعادل 833 فرنك شهريًا",adm_btn:"إدارة",back:"رجوع",adm_t:"المشتركون",adm_s:"ابحث ببريد المشترك",adm_err:"تعذّر الطلب. تأكد أنك مدير.",adm_left:"متبقي {n} يومًا",adm_exp:"منتهٍ",adm_ok:"تم التجديد.",adm_30:"+30 يومًا",adm_365:"+365 يومًا",adm_n:"المشتركون: {n}",fixn:"⚠ {n} مبلغ صُحّح تلقائيًا (كُتب بلا فاصلة عشرية) بالاعتماد على السعر والمعدل.",edit:"تعديل الحوالة",save:"حفظ",cancel:"إلغاء",editfail:"تعذّر حفظ التعديل. تأكد من الاشتراك ومن تشغيل ملف edit.sql.",editok:"تم حفظ التعديل.",edit_b:"تعديل"},
+fr:{title:"Gestionnaire de transferts",login:"Connexion",em:"E-mail",pw:"Mot de passe (6 caractères min.)",in:"Se connecter",up:"Créer un compte",trial:"Un nouveau compte reçoit 7 jours d’essai gratuits.",wall_t:"Votre abonnement a expiré",month:"mois",wall_p:"Vos transferts sont conservés et réapparaîtront dès le renouvellement.",wall_pay:"Pour payer via NITA, envoyez <b dir=\"ltr\">{a}</b> FCFA au numéro <b dir=\"ltr\">91444445</b>, puis envoyez-nous l’e-mail de votre compte pour renouveler l’abonnement.",out:"Déconnexion",left:"Il reste {n} jour(s) d’abonnement",paste:"Collez ici le message des transferts",date:"Date",go:"Organiser le message",print:"Imprimer",search:"Rechercher par expéditeur, destinataire, numéro ou date",cnt:"Nombre de transferts",tam:"Total des montants",trt:"Total des taux",cards:"Cartes",table:"Tableau",hint:"Collez un message puis appuyez sur « Organiser le message »",nomatch:"Aucun résultat",tr:"Transfert",price:"Prix",sender:"Expéditeur",receiver:"Destinataire",num:"Numéro",amount:"Montant",rate:"Taux",dest:"Destination",datef:"Date",total:"Total",nofound:"Aucun transfert trouvé. Vérifiez que le message contient « Expéditeur », « Destinataire » et « Numéro ».",added:"{n} transfert(s) ajouté(s).",savefail:"Échec de l’enregistrement. Votre abonnement a peut-être expiré.",loadfail:"Échec du chargement.",delfail:"Échec de la suppression.",authfail:"Connexion impossible. Vérifiez l’e-mail et le mot de passe.",upfail:"Création impossible : ",upok:"Compte créé. Ouvrez le lien de confirmation dans votre e-mail, puis connectez-vous.",del:"Supprimer",pm:"Abonnement mensuel",py:"Abonnement annuel",perm:"FCFA / mois",pery:"FCFA / an",nm:"après 7 jours gratuits",save:"Économisez 2 000 FCFA",ny:"soit 833 FCFA par mois",fixn:"⚠ {n} montant(s) corrigé(s) automatiquement (écrits sans virgule) d’après le prix et le taux.",edit:"Modifier le transfert",save:"Enregistrer",cancel:"Annuler",editfail:"Échec de la modification.",editok:"Modification enregistrée.",edit_b:"Modifier"},
+en:{title:"Transfer Organizer",login:"Sign in",em:"Email",pw:"Password (at least 6 characters)",in:"Sign in",up:"New account",trial:"A new account gets a free 7-day trial.",wall_t:"Your subscription has expired",month:"month",wall_p:"Your transfers are saved and will reappear once you renew.",wall_pay:"To pay via NITA, send <b dir=\"ltr\">{a}</b> CFA to the number <b dir=\"ltr\">91444445</b>, then send us your account email to renew your subscription.",out:"Sign out",left:"{n} day(s) left in your subscription",paste:"Paste the transfers message here",date:"Date",go:"Organize message",print:"Print",search:"Search by sender, receiver, number or date",cnt:"Number of transfers",tam:"Total amounts",trt:"Total rates",cards:"Cards",table:"Table",hint:"Paste a message and tap “Organize message”",nomatch:"No matching results",tr:"Transfer",price:"Price",sender:"Sender",receiver:"Receiver",num:"Number",amount:"Amount",rate:"Rate",dest:"Destination",datef:"Date",total:"Total",nofound:"No transfers found. Make sure the message contains “Sender”, “Receiver” and “Number”.",added:"{n} transfer(s) added.",savefail:"Could not save. Your subscription may have expired.",loadfail:"Could not load transfers.",delfail:"Could not delete.",authfail:"Could not sign in. Check your email and password.",upfail:"Could not create account: ",upok:"Account created. Open the confirmation link in your email, then sign in.",del:"Delete",pm:"Monthly plan",py:"Yearly plan",perm:"CFA / month",pery:"CFA / year",nm:"after 7 free days",save:"Save 2,000 CFA",ny:"about 833 CFA per month",fixn:"⚠ {n} amount(s) auto-corrected (written without a decimal point) using the price and rate.",edit:"Edit transfer",save:"Save",cancel:"Cancel",editfail:"Could not save the change.",editok:"Change saved.",edit_b:"Edit"},
 ha:{title:"Mai tsara Aikawa",login:"Shiga",em:"Imel",pw:"Kalmar sirri (haruffa 6 ko fiye)",in:"Shiga",up:"Buɗe asusu",trial:"Sabon asusu yana samun kwana 7 na gwaji kyauta.",wall_t:"Biyan kuɗin ka ya ƙare",month:"wata",wall_p:"Aikawarka tana nan kuma za ta bayyana idan ka sabunta.",wall_pay:"Don biya ta NITA, aika <b dir=\"ltr\">{a}</b> CFA zuwa lamba <b dir=\"ltr\">91444445</b>, sannan ka aiko mana da imel ɗin asusunka don sabunta biyan.",out:"Fita",left:"Saura kwana {n} a biyan kuɗin ka",paste:"Liƙa saƙon aikawa a nan",date:"Kwanan wata",go:"Tsara saƙon",print:"Buga",search:"Bincika da suna, lamba ko kwanan wata",cnt:"Adadin aikawa",tam:"Jimillar kuɗi",trt:"Jimillar ƙima",cards:"Katuna",table:"Tebur",hint:"Liƙa saƙo sannan ka danna “Tsara saƙon”",nomatch:"Ba a sami sakamako ba",tr:"Aikawa",price:"Farashi",sender:"Mai aikawa",receiver:"Mai karɓa",num:"Lamba",amount:"Kuɗi",rate:"Ƙima",dest:"Wuri",datef:"Kwanan wata",total:"Jimilla",nofound:"Ba a sami aikawa ba. Tabbatar saƙon yana ɗauke da “Mai aikawa”, “Mai karɓa” da “Lamba”.",added:"An ƙara aikawa {n}.",savefail:"Ba a iya ajiyewa ba. Wataƙila biyan kuɗin ka ya ƙare.",loadfail:"Ba a iya lodawa ba.",delfail:"Ba a iya gogewa ba.",authfail:"Ba a iya shiga ba. Duba imel da kalmar sirri.",upfail:"Ba a iya buɗe asusu ba: ",upok:"An buɗe asusu. Buɗe hanyar tabbatarwa a imel ɗinka sannan ka shiga.",del:"Goge",pm:"Biyan wata-wata",py:"Biyan shekara",perm:"CFA / wata",pery:"CFA / shekara",nm:"bayan kwana 7 kyauta",save:"Ajiye CFA 2,000",ny:"kusan CFA 833 a wata"}
 };
 function t(k,n){var s=(L[lang]&&L[lang][k])||L.ar[k]||k;return n!=null?s.replace("{n}",n):s}
@@ -224,7 +239,7 @@ function cell(r,f){
   if(f==="rate"){var b=sv(r.rate,"cfa");return b.raw?b.raw+" "+ul(b.u)+(b.u[0]==="cfa"?"":" ⚠"):""}
   var v=r[f]||"";return f==="date"?v.replace(/-/g," / "):v;
 }
-function show(id){["auth","wall","app","adm"].forEach(function(x){$(x).classList.toggle("hide",x!==id)})}
+function show(id){["auth","wall","app","adm","edt"].forEach(function(x){$(x).classList.toggle("hide",x!==id)})}
 function setDays(){$("days").textContent=daysLeft==null?"":t("left",daysLeft)}
 
 var plan="monthly";try{plan=localStorage.getItem("plan")==="yearly"?"yearly":"monthly"}catch(e){}
@@ -269,7 +284,7 @@ function render(){
   if(!s.length){h='<div class="empty">'+(data.length?t("nomatch"):t("hint"))+"</div>"}
   else if(view===1){
     s.forEach(function(r){
-      h+='<div class="card"><div class="ch"><span>'+t("tr")+" "+(data.indexOf(r)+1)+(r.price?" · "+t("price")+" "+esc(r.price):"")+'</span><button data-id="'+esc(r.id)+'" aria-label="'+t("del")+'">×</button></div>';
+      h+='<div class="card"><div class="ch"><span>'+t("tr")+" "+(data.indexOf(r)+1)+(r.price?" · "+t("price")+" "+esc(r.price):"")+'</span><span><button data-edit="'+esc(r.id)+'" aria-label="'+t("edit_b")+'">✎</button><button data-id="'+esc(r.id)+'" aria-label="'+t("del")+'">×</button></span></div>';
       COLS.forEach(function(c){var v=cell(r,c[1]);
         h+='<div class="ln"><div class="lb" style="--c:var('+c[2]+')">'+t(c[0])+'</div><div class="vl'+(NUMC[c[1]]?" n":"")+'">'+(v?(HL[c[1]]?hl(v,q):esc(v)):"—")+"</div></div>"});
       h+="</div>";
@@ -280,7 +295,7 @@ function render(){
     h+='<th class="x"></th></tr></thead><tbody>';
     s.forEach(function(r){h+="<tr>";
       COLS.forEach(function(c){var v=cell(r,c[1]);h+="<td"+(NUMC[c[1]]?' class="n"':"")+">"+(v?(HL[c[1]]?hl(v,q):esc(v)):"—")+"</td>"});
-      h+='<td class="x"><button data-id="'+esc(r.id)+'" aria-label="'+t("del")+'">×</button></td></tr>'});
+      h+='<td class="x"><button data-edit="'+esc(r.id)+'" aria-label="'+t("edit_b")+'">✎</button><button data-id="'+esc(r.id)+'" aria-label="'+t("del")+'">×</button></td></tr>'});
     h+='</tbody><tfoot><tr><td colspan="3">'+t("total")+'</td><td class="n">'+gl(A).join("<br>")+'</td><td class="n">'+gl(R).join("<br>")+'</td><td colspan="2"></td><td class="x"></td></tr></tfoot></table></div>';
   }
   $("list").innerHTML=h;
@@ -331,7 +346,22 @@ $("go").onclick=async function(){
   if(r.error){$("msg").textContent=t("savefail");return}
   $("src").value="";$("msg").textContent=t("added",p.length);await load();
 };
+var editId=null,EF=["sender","receiver","num","amount","rate","price","dest"];
+function openEdit(id){
+  var r=data.filter(function(x){return x.id===id})[0];if(!r)return;editId=id;
+  EF.forEach(function(k){$("e_"+k).value=r[k]||""});$("e_date").value=r.date||"";$("emsg").textContent="";show("edt");
+}
+$("e_cancel").onclick=function(){show("app")};
+$("e_save").onclick=async function(){
+  var o={};EF.forEach(function(k){var v=$("e_"+k).value.trim();o[k]=v===""?null:v});
+  if(o.num)o.num=dig(o.num).replace(/\s/g,"");
+  if($("e_date").value)o.date=$("e_date").value;
+  var r=await sb.from("transfers").update(o).eq("id",editId).select();
+  if(r.error||!r.data||!r.data.length){$("emsg").textContent=t("editfail");return}
+  await load();show("app");$("msg").textContent=t("editok");
+};
 $("list").onclick=async function(e){
+  var ed=e.target.getAttribute("data-edit");if(ed){openEdit(ed);return}
   var id=e.target.getAttribute("data-id");if(!id)return;
   var r=await sb.from("transfers").delete().eq("id",id);
   if(r.error){$("msg").textContent=t("delfail");return}
