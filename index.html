@@ -74,6 +74,30 @@ td.n{line-height:1.7}
 .legal h3{margin:18px 0 6px;font-size:19px}.legal ol{padding-inline-start:22px;margin:0}.legal li{font-size:15px;line-height:1.8;margin-bottom:6px}.net{background:var(--gold);color:#222;border:2px solid var(--ink);padding:8px 12px;margin-bottom:10px;font-size:15px;font-weight:700}
 .foot{text-align:center;margin:22px 0 8px}.foot button{padding:6px 14px;font-size:14px}
 @media print{.foot{display:none!important}}
+html{scroll-behavior:smooth}
+button,input,textarea,select,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{transition:transform .08s ease,box-shadow .08s ease,background-color .15s}
+button:active{transform:translate(2px,2px)}
+.view{animation:fin .2s ease}
+@keyframes fin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view{animation:none}button{transition:none}}
+.sh{margin:6px 0 10px;font-size:19px}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.qa button{padding:16px 8px;font-size:16px}.qa button:first-child{grid-column:1/3}
+.col{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.days{margin:6px 0 4px;color:var(--mute)}
+.hs{background:var(--brand);color:var(--bi);border:2px solid var(--ink);box-shadow:-5px 5px 0 var(--gold);padding:16px;line-height:1.9}
+[dir=ltr] .hs{box-shadow:5px 5px 0 var(--gold)}
+.hs small{display:block;opacity:.85;font-size:14px}.hs .hn{font-size:20px;font-weight:800}.hs .hn b{font-size:32px}.hs b{color:inherit}
+.rc{background:var(--card);border:2px solid var(--ink);padding:10px 12px;margin:8px 0}.rc .rcv{color:var(--mute);font-size:14px}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:2px solid var(--ink);padding-bottom:env(safe-area-inset-bottom,0px);z-index:20}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:0;background:transparent;color:var(--mute);font-size:12px;font-weight:700;box-shadow:none}
+.nav button.on{color:var(--brand);box-shadow:inset 0 3px 0 var(--gold)}
+.nav button:active{transform:none;background:var(--bg)}
+body.inapp .wrap{padding-bottom:96px}
+body.inapp .hero{padding:14px 20px 14px 60px;margin-bottom:12px}
+body.inapp .hero h1{font-size:22px}
+[dir=ltr] body.inapp .hero{padding:14px 60px 14px 20px}
+@media print{.nav{display:none!important}}
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 10px}
 .plan-card{position:relative;border:2px solid var(--ink);background:var(--card);padding:18px 10px 12px;text-align:center;cursor:pointer}
 .plan-card.active{background:var(--bg);border-color:var(--brand);box-shadow:-4px 4px 0 var(--gold)}
@@ -109,17 +133,48 @@ td.n{line-height:1.7}
 </section>
 
 <section id="app" class="hide">
-  <div class="bar"><span id="days"></span><span><button id="adminBtn" class="sec hide" data-t="adm_btn"></button> <button id="out" class="sec" data-t="out"></button></span></div>
   <div id="net" class="net hide" role="status"></div>
-  <textarea id="src" data-tp="paste"></textarea>
-  <div class="dtr" style="margin-top:8px"><label for="dt" data-t="date"></label><input id="dt" type="date" style="margin:0"></div>
-  <div class="row"><button id="go" class="grow gold" data-t="go"></button><button id="pr" class="sec" data-t="print"></button><button id="ex" class="sec" data-t="export"></button></div>
   <div class="msg" id="msg" role="status"></div>
-  <input id="q" type="search" data-tp="search" style="margin:0">
-  <div class="stats"><div class="stat"><b id="n">0</b><span data-t="cnt"></span></div></div>
-  <div id="tots"></div>
-  <div class="tabs"><button id="t1" class="on" data-t="cards"></button><button id="t2" data-t="table"></button></div>
-  <div id="list"></div>
+
+  <div id="v_home" class="view">
+    <div id="homeSum"></div>
+    <div class="qa">
+      <button id="qa_add" class="gold" data-t="qa_add"></button>
+      <button id="qa_list" class="sec" data-t="nav_list"></button>
+      <button id="qa_search" class="sec" data-t="search_b"></button>
+      <button id="qa_ex" class="sec" data-t="export"></button>
+    </div>
+    <h3 class="sh" data-t="recent"></h3>
+    <div id="recent"></div>
+  </div>
+
+  <div id="v_list" class="view hide">
+    <div class="row"><button id="qa_add2" class="grow gold" data-t="list_add"></button><button id="ex" class="sec" data-t="export"></button><button id="pr" class="sec" data-t="print"></button></div>
+    <input id="q" type="search" data-tp="search" style="margin-top:10px">
+    <div class="stats"><div class="stat"><b id="n">0</b><span data-t="cnt"></span></div></div>
+    <div id="tots"></div>
+    <div class="tabs"><button id="t1" class="on" data-t="cards"></button><button id="t2" data-t="table"></button></div>
+    <div id="list"></div>
+  </div>
+
+  <div id="v_add" class="view hide">
+    <h3 class="sh" data-t="add_t"></h3>
+    <textarea id="src" data-tp="paste"></textarea>
+    <div class="dtr" style="margin-top:8px"><label for="dt" data-t="date"></label><input id="dt" type="date" style="margin:0"></div>
+    <div class="row"><button id="go" class="grow gold" data-t="go"></button></div>
+  </div>
+
+  <div id="v_rep" class="view hide">
+    <h3 class="sh" data-t="rep_t"></h3>
+    <div class="tabs"><button id="rp_0" class="on" data-t="p_today"></button><button id="rp_7" data-t="p_7"></button><button id="rp_30" data-t="p_30"></button><button id="rp_all" data-t="p_all"></button></div>
+    <div id="repBody"></div>
+  </div>
+
+  <div id="v_acc" class="view hide">
+    <h3 class="sh" data-t="acc_t"></h3>
+    <div class="panel"><b data-t="sub_t"></b><div id="days" class="days"></div><div id="plansAcc" class="plans"></div><p id="accPay"></p></div>
+    <div class="col"><button id="adminBtn" class="sec hide" data-t="adm_btn"></button><button id="lglBtn2" class="sec" data-t="legal"></button><button id="out" class="sec" data-t="out"></button></div>
+  </div>
 </section>
 
 <section id="adm" class="hide">
@@ -148,6 +203,12 @@ td.n{line-height:1.7}
   <div id="lglBody" class="legal"></div>
 </section>
 
+<nav id="nav" class="nav hide">
+  <button id="nv_home" class="on"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg><span data-t="nav_home"></span></button>
+  <button id="nv_list"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M4 5h16v3H4zM4 10.5h16v3H4zM4 16h16v3H4z"/></svg><span data-t="nav_list"></span></button>
+  <button id="nv_rep"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M4 20h16v-2H4zM5 17h3v-6H5zM10.5 17h3V5h-3zM16 17h3v-9h-3z"/></svg><span data-t="nav_rep"></span></button>
+  <button id="nv_acc"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg><span data-t="nav_acc"></span></button>
+</nav>
 <div class="foot"><button id="lglBtn" class="sec" data-t="legal"></button></div>
 </div>
 
@@ -171,9 +232,9 @@ var sb=supabase.createClient(SB_URL,SB_KEY,{global:{fetch:cleanFetch}}), $=funct
 var data=[], view=1, daysLeft=null, lang="ar";
 
 var L={
-ar:{title:"منظّم الحوالات",login:"الدخول",em:"البريد الإلكتروني",pw:"كلمة المرور (6 أحرف على الأقل)",in:"دخول",up:"حساب جديد",trial:"الحساب الجديد يحصل على 7 أيام تجريبية مجانًا.",wall_t:"انتهى اشتراكك",month:"شهريًا",wall_p:"حوالاتك محفوظة وستظهر فور تجديد الاشتراك.",wall_pay:"للدفع عبر NITA أرسل <b dir=\"ltr\">{a}</b> فرنك CFA إلى الرقم <b dir=\"ltr\">91444445</b> ثم أرسل لنا بريد حسابك ليتم تجديد اشتراكك.",out:"خروج",left:"متبقي في اشتراكك {n} يومًا",paste:"الصق رسالة الحوالات هنا",date:"التاريخ",go:"تنظيم الرسالة",print:"طباعة",search:"ابحث باسم المرسل أو المستلم أو الرقم أو التاريخ",cnt:"عدد الحوالات",tam:"مجموع المبالغ",trt:"مجموع المعدلات",cards:"بطاقات",table:"جدول",hint:"الصق رسالة واضغط «تنظيم الرسالة»",nomatch:"لا توجد نتائج مطابقة للبحث",tr:"حوالة",price:"السعر",sender:"المرسل",receiver:"المستلم",num:"الرقم",amount:"المبلغ",rate:"المعدل",dest:"الجهة",datef:"التاريخ",total:"المجموع",nofound:"لم أجد حوالات. تأكد أن الرسالة تحتوي على «المرسل» و«المستلم» و«الرقم».",added:"تمت إضافة {n} حوالة.",savefail:"تعذّر الحفظ. قد يكون اشتراكك انتهى.",loadfail:"تعذّر تحميل الحوالات.",delfail:"تعذّر الحذف.",authfail:"تعذّر الدخول. تأكد من البريد وكلمة المرور.",upfail:"تعذّر إنشاء الحساب: ",upok:"تم إنشاء الحساب. افتح رابط التفعيل في بريدك ثم ادخل.",del:"حذف",pm:"اشتراك شهري",py:"اشتراك سنوي",perm:"فرنك / شهر",pery:"فرنك / سنة",nm:"بعد 7 أيام مجانية",save:"وفّر 2,000 فرنك",ny:"يعادل 833 فرنك شهريًا",adm_btn:"إدارة",back:"رجوع",adm_t:"المشتركون",adm_s:"ابحث ببريد المشترك",adm_err:"تعذّر الطلب. تأكد أنك مدير.",adm_left:"متبقي {n} يومًا",adm_exp:"منتهٍ",adm_ok:"تم التجديد.",adm_30:"+30 يومًا",adm_365:"+365 يومًا",adm_n:"المشتركون: {n}",legal:"الشروط والخصوصية",net_off:"بلا اتصال. تعمل على بياناتك المحفوظة، والتغييرات المعلّقة ({n}) تُرسل عند عودة الإنترنت.",net_sync:"جارٍ إرسال {n} تغيير…",saved_local:"حُفظت على جوالك وستُرسل عند عودة الإنترنت.",no_cache:"لا توجد بيانات محفوظة للعمل بلا إنترنت. ادخل مرة واحدة وأنت متصل.",lo_pend:"لديك تغييرات لم تُرسل بعد، وتسجيل الخروج سيحذفها. هل تتابع؟",adm_bak:"نسخة احتياطية",adm_bak_w:"جارٍ تجهيز النسخة…",adm_bak_ok:"تم تنزيل النسخة: {n} حوالة.",fixn:"⚠ {n} مبلغ صُحّح تلقائيًا (كُتب بلا فاصلة عشرية) بالاعتماد على السعر والمعدل.",edit:"تعديل الحوالة",save:"حفظ",cancel:"إلغاء",editfail:"تعذّر حفظ التعديل. تأكد من الاشتراك ومن تشغيل ملف edit.sql.",editok:"تم حفظ التعديل.",edit_b:"تعديل",dupq:"تم العثور على {n} حوالة مكررة (بنفس البيانات، مهما كان التاريخ، أو مكررة داخل الرسالة نفسها). موافق = إضافتها أيضًا، إلغاء = تخطيها.",allskip:"كل الحوالات مكررة، فلم تُضف أي حوالة.",skipped:"تم تخطي {n} مكررة.",export:"تصدير"},
-fr:{title:"Gestionnaire de transferts",login:"Connexion",em:"E-mail",pw:"Mot de passe (6 caractères min.)",in:"Se connecter",up:"Créer un compte",trial:"Un nouveau compte reçoit 7 jours d’essai gratuits.",wall_t:"Votre abonnement a expiré",month:"mois",wall_p:"Vos transferts sont conservés et réapparaîtront dès le renouvellement.",wall_pay:"Pour payer via NITA, envoyez <b dir=\"ltr\">{a}</b> FCFA au numéro <b dir=\"ltr\">91444445</b>, puis envoyez-nous l’e-mail de votre compte pour renouveler l’abonnement.",out:"Déconnexion",left:"Il reste {n} jour(s) d’abonnement",paste:"Collez ici le message des transferts",date:"Date",go:"Organiser le message",print:"Imprimer",search:"Rechercher par expéditeur, destinataire, numéro ou date",cnt:"Nombre de transferts",tam:"Total des montants",trt:"Total des taux",cards:"Cartes",table:"Tableau",hint:"Collez un message puis appuyez sur « Organiser le message »",nomatch:"Aucun résultat",tr:"Transfert",price:"Prix",sender:"Expéditeur",receiver:"Destinataire",num:"Numéro",amount:"Montant",rate:"Taux",dest:"Destination",datef:"Date",total:"Total",nofound:"Aucun transfert trouvé. Vérifiez que le message contient « Expéditeur », « Destinataire » et « Numéro ».",added:"{n} transfert(s) ajouté(s).",savefail:"Échec de l’enregistrement. Votre abonnement a peut-être expiré.",loadfail:"Échec du chargement.",delfail:"Échec de la suppression.",authfail:"Connexion impossible. Vérifiez l’e-mail et le mot de passe.",upfail:"Création impossible : ",upok:"Compte créé. Ouvrez le lien de confirmation dans votre e-mail, puis connectez-vous.",del:"Supprimer",pm:"Abonnement mensuel",py:"Abonnement annuel",perm:"FCFA / mois",pery:"FCFA / an",nm:"après 7 jours gratuits",save:"Économisez 2 000 FCFA",ny:"soit 833 FCFA par mois",fixn:"⚠ {n} montant(s) corrigé(s) automatiquement (écrits sans virgule) d’après le prix et le taux.",edit:"Modifier le transfert",save:"Enregistrer",cancel:"Annuler",editfail:"Échec de la modification.",editok:"Modification enregistrée.",edit_b:"Modifier",dupq:"{n} transfert(s) en double (mêmes données, quelle que soit la date, ou répétés dans le message). OK = les ajouter quand même, Annuler = les ignorer.",allskip:"Tous les transferts sont en double, rien n’a été ajouté.",skipped:"{n} doublon(s) ignoré(s).",export:"Exporter",legal:"Conditions et confidentialité",net_off:"Hors ligne. Vous travaillez sur vos données enregistrées ; les modifications en attente ({n}) seront envoyées au retour d’Internet.",net_sync:"Envoi de {n} modification(s)…",saved_local:"Enregistré sur votre téléphone, envoi au retour d’Internet.",no_cache:"Aucune donnée enregistrée pour le mode hors ligne. Connectez-vous une fois avec Internet.",lo_pend:"Des modifications ne sont pas encore envoyées ; se déconnecter les supprimera. Continuer ?"},
-en:{title:"Transfer Organizer",login:"Sign in",em:"Email",pw:"Password (at least 6 characters)",in:"Sign in",up:"New account",trial:"A new account gets a free 7-day trial.",wall_t:"Your subscription has expired",month:"month",wall_p:"Your transfers are saved and will reappear once you renew.",wall_pay:"To pay via NITA, send <b dir=\"ltr\">{a}</b> CFA to the number <b dir=\"ltr\">91444445</b>, then send us your account email to renew your subscription.",out:"Sign out",left:"{n} day(s) left in your subscription",paste:"Paste the transfers message here",date:"Date",go:"Organize message",print:"Print",search:"Search by sender, receiver, number or date",cnt:"Number of transfers",tam:"Total amounts",trt:"Total rates",cards:"Cards",table:"Table",hint:"Paste a message and tap “Organize message”",nomatch:"No matching results",tr:"Transfer",price:"Price",sender:"Sender",receiver:"Receiver",num:"Number",amount:"Amount",rate:"Rate",dest:"Destination",datef:"Date",total:"Total",nofound:"No transfers found. Make sure the message contains “Sender”, “Receiver” and “Number”.",added:"{n} transfer(s) added.",savefail:"Could not save. Your subscription may have expired.",loadfail:"Could not load transfers.",delfail:"Could not delete.",authfail:"Could not sign in. Check your email and password.",upfail:"Could not create account: ",upok:"Account created. Open the confirmation link in your email, then sign in.",del:"Delete",pm:"Monthly plan",py:"Yearly plan",perm:"CFA / month",pery:"CFA / year",nm:"after 7 free days",save:"Save 2,000 CFA",ny:"about 833 CFA per month",fixn:"⚠ {n} amount(s) auto-corrected (written without a decimal point) using the price and rate.",edit:"Edit transfer",save:"Save",cancel:"Cancel",editfail:"Could not save the change.",editok:"Change saved.",edit_b:"Edit",dupq:"{n} duplicate transfer(s) found (same details, any date, or repeated in the message). OK = add them anyway, Cancel = skip them.",allskip:"All transfers are duplicates, nothing was added.",skipped:"{n} duplicate(s) skipped.",export:"Export",legal:"Terms & Privacy",net_off:"Offline. You are working on your saved data; pending changes ({n}) will be sent when Internet returns.",net_sync:"Sending {n} change(s)…",saved_local:"Saved on your phone; it will be sent when Internet returns.",no_cache:"No saved data for offline use. Sign in once while connected.",lo_pend:"Some changes have not been sent yet; signing out will delete them. Continue?"},
+ar:{title:"منظّم الحوالات",login:"الدخول",em:"البريد الإلكتروني",pw:"كلمة المرور (6 أحرف على الأقل)",in:"دخول",up:"حساب جديد",trial:"الحساب الجديد يحصل على 7 أيام تجريبية مجانًا.",wall_t:"انتهى اشتراكك",month:"شهريًا",wall_p:"حوالاتك محفوظة وستظهر فور تجديد الاشتراك.",wall_pay:"للدفع عبر NITA أرسل <b dir=\"ltr\">{a}</b> فرنك CFA إلى الرقم <b dir=\"ltr\">91444445</b> ثم أرسل لنا بريد حسابك ليتم تجديد اشتراكك.",out:"خروج",left:"متبقي في اشتراكك {n} يومًا",paste:"الصق رسالة الحوالات هنا",date:"التاريخ",go:"تنظيم الرسالة",print:"طباعة",search:"ابحث باسم المرسل أو المستلم أو الرقم أو التاريخ",cnt:"عدد الحوالات",tam:"مجموع المبالغ",trt:"مجموع المعدلات",cards:"بطاقات",table:"جدول",hint:"الصق رسالة واضغط «تنظيم الرسالة»",nomatch:"لا توجد نتائج مطابقة للبحث",tr:"حوالة",price:"السعر",sender:"المرسل",receiver:"المستلم",num:"الرقم",amount:"المبلغ",rate:"المعدل",dest:"الجهة",datef:"التاريخ",total:"المجموع",nofound:"لم أجد حوالات. تأكد أن الرسالة تحتوي على «المرسل» و«المستلم» و«الرقم».",added:"تمت إضافة {n} حوالة.",savefail:"تعذّر الحفظ. قد يكون اشتراكك انتهى.",loadfail:"تعذّر تحميل الحوالات.",delfail:"تعذّر الحذف.",authfail:"تعذّر الدخول. تأكد من البريد وكلمة المرور.",upfail:"تعذّر إنشاء الحساب: ",upok:"تم إنشاء الحساب. افتح رابط التفعيل في بريدك ثم ادخل.",del:"حذف",pm:"اشتراك شهري",py:"اشتراك سنوي",perm:"فرنك / شهر",pery:"فرنك / سنة",nm:"بعد 7 أيام مجانية",save:"وفّر 2,000 فرنك",ny:"يعادل 833 فرنك شهريًا",adm_btn:"إدارة",back:"رجوع",adm_t:"المشتركون",adm_s:"ابحث ببريد المشترك",adm_err:"تعذّر الطلب. تأكد أنك مدير.",adm_left:"متبقي {n} يومًا",adm_exp:"منتهٍ",adm_ok:"تم التجديد.",adm_30:"+30 يومًا",adm_365:"+365 يومًا",adm_n:"المشتركون: {n}",legal:"الشروط والخصوصية",nav_home:"الرئيسية",nav_list:"الحوالات",nav_rep:"التقارير",nav_acc:"حسابي",today:"اليوم",no_today:"لا حوالات اليوم",recent:"آخر الحوالات",qa_add:"+ لصق رسالة حوالات",search_b:"بحث",rep_t:"التقارير",p_today:"اليوم",p_7:"7 أيام",p_30:"30 يومًا",p_all:"الكل",top_dest:"أكثر الجهات",acc_t:"حسابي",sub_t:"الاشتراك",add_t:"إضافة حوالات",list_add:"+ إضافة",net_off:"بلا اتصال. تعمل على بياناتك المحفوظة، والتغييرات المعلّقة ({n}) تُرسل عند عودة الإنترنت.",net_sync:"جارٍ إرسال {n} تغيير…",saved_local:"حُفظت على جوالك وستُرسل عند عودة الإنترنت.",no_cache:"لا توجد بيانات محفوظة للعمل بلا إنترنت. ادخل مرة واحدة وأنت متصل.",lo_pend:"لديك تغييرات لم تُرسل بعد، وتسجيل الخروج سيحذفها. هل تتابع؟",adm_bak:"نسخة احتياطية",adm_bak_w:"جارٍ تجهيز النسخة…",adm_bak_ok:"تم تنزيل النسخة: {n} حوالة.",fixn:"⚠ {n} مبلغ صُحّح تلقائيًا (كُتب بلا فاصلة عشرية) بالاعتماد على السعر والمعدل.",edit:"تعديل الحوالة",save:"حفظ",cancel:"إلغاء",editfail:"تعذّر حفظ التعديل. تأكد من الاشتراك ومن تشغيل ملف edit.sql.",editok:"تم حفظ التعديل.",edit_b:"تعديل",dupq:"تم العثور على {n} حوالة مكررة (بنفس البيانات، مهما كان التاريخ، أو مكررة داخل الرسالة نفسها). موافق = إضافتها أيضًا، إلغاء = تخطيها.",allskip:"كل الحوالات مكررة، فلم تُضف أي حوالة.",skipped:"تم تخطي {n} مكررة.",export:"تصدير"},
+fr:{title:"Gestionnaire de transferts",login:"Connexion",em:"E-mail",pw:"Mot de passe (6 caractères min.)",in:"Se connecter",up:"Créer un compte",trial:"Un nouveau compte reçoit 7 jours d’essai gratuits.",wall_t:"Votre abonnement a expiré",month:"mois",wall_p:"Vos transferts sont conservés et réapparaîtront dès le renouvellement.",wall_pay:"Pour payer via NITA, envoyez <b dir=\"ltr\">{a}</b> FCFA au numéro <b dir=\"ltr\">91444445</b>, puis envoyez-nous l’e-mail de votre compte pour renouveler l’abonnement.",out:"Déconnexion",left:"Il reste {n} jour(s) d’abonnement",paste:"Collez ici le message des transferts",date:"Date",go:"Organiser le message",print:"Imprimer",search:"Rechercher par expéditeur, destinataire, numéro ou date",cnt:"Nombre de transferts",tam:"Total des montants",trt:"Total des taux",cards:"Cartes",table:"Tableau",hint:"Collez un message puis appuyez sur « Organiser le message »",nomatch:"Aucun résultat",tr:"Transfert",price:"Prix",sender:"Expéditeur",receiver:"Destinataire",num:"Numéro",amount:"Montant",rate:"Taux",dest:"Destination",datef:"Date",total:"Total",nofound:"Aucun transfert trouvé. Vérifiez que le message contient « Expéditeur », « Destinataire » et « Numéro ».",added:"{n} transfert(s) ajouté(s).",savefail:"Échec de l’enregistrement. Votre abonnement a peut-être expiré.",loadfail:"Échec du chargement.",delfail:"Échec de la suppression.",authfail:"Connexion impossible. Vérifiez l’e-mail et le mot de passe.",upfail:"Création impossible : ",upok:"Compte créé. Ouvrez le lien de confirmation dans votre e-mail, puis connectez-vous.",del:"Supprimer",pm:"Abonnement mensuel",py:"Abonnement annuel",perm:"FCFA / mois",pery:"FCFA / an",nm:"après 7 jours gratuits",save:"Économisez 2 000 FCFA",ny:"soit 833 FCFA par mois",fixn:"⚠ {n} montant(s) corrigé(s) automatiquement (écrits sans virgule) d’après le prix et le taux.",edit:"Modifier le transfert",save:"Enregistrer",cancel:"Annuler",editfail:"Échec de la modification.",editok:"Modification enregistrée.",edit_b:"Modifier",dupq:"{n} transfert(s) en double (mêmes données, quelle que soit la date, ou répétés dans le message). OK = les ajouter quand même, Annuler = les ignorer.",allskip:"Tous les transferts sont en double, rien n’a été ajouté.",skipped:"{n} doublon(s) ignoré(s).",export:"Exporter",legal:"Conditions et confidentialité",nav_home:"Accueil",nav_list:"Transferts",nav_rep:"Rapports",nav_acc:"Mon compte",today:"Aujourd’hui",no_today:"Aucun transfert aujourd’hui",recent:"Derniers transferts",qa_add:"+ Coller un message",search_b:"Rechercher",rep_t:"Rapports",p_today:"Aujourd’hui",p_7:"7 jours",p_30:"30 jours",p_all:"Tout",top_dest:"Destinations principales",acc_t:"Mon compte",sub_t:"Abonnement",add_t:"Ajouter des transferts",list_add:"+ Ajouter",net_off:"Hors ligne. Vous travaillez sur vos données enregistrées ; les modifications en attente ({n}) seront envoyées au retour d’Internet.",net_sync:"Envoi de {n} modification(s)…",saved_local:"Enregistré sur votre téléphone, envoi au retour d’Internet.",no_cache:"Aucune donnée enregistrée pour le mode hors ligne. Connectez-vous une fois avec Internet.",lo_pend:"Des modifications ne sont pas encore envoyées ; se déconnecter les supprimera. Continuer ?"},
+en:{title:"Transfer Organizer",login:"Sign in",em:"Email",pw:"Password (at least 6 characters)",in:"Sign in",up:"New account",trial:"A new account gets a free 7-day trial.",wall_t:"Your subscription has expired",month:"month",wall_p:"Your transfers are saved and will reappear once you renew.",wall_pay:"To pay via NITA, send <b dir=\"ltr\">{a}</b> CFA to the number <b dir=\"ltr\">91444445</b>, then send us your account email to renew your subscription.",out:"Sign out",left:"{n} day(s) left in your subscription",paste:"Paste the transfers message here",date:"Date",go:"Organize message",print:"Print",search:"Search by sender, receiver, number or date",cnt:"Number of transfers",tam:"Total amounts",trt:"Total rates",cards:"Cards",table:"Table",hint:"Paste a message and tap “Organize message”",nomatch:"No matching results",tr:"Transfer",price:"Price",sender:"Sender",receiver:"Receiver",num:"Number",amount:"Amount",rate:"Rate",dest:"Destination",datef:"Date",total:"Total",nofound:"No transfers found. Make sure the message contains “Sender”, “Receiver” and “Number”.",added:"{n} transfer(s) added.",savefail:"Could not save. Your subscription may have expired.",loadfail:"Could not load transfers.",delfail:"Could not delete.",authfail:"Could not sign in. Check your email and password.",upfail:"Could not create account: ",upok:"Account created. Open the confirmation link in your email, then sign in.",del:"Delete",pm:"Monthly plan",py:"Yearly plan",perm:"CFA / month",pery:"CFA / year",nm:"after 7 free days",save:"Save 2,000 CFA",ny:"about 833 CFA per month",fixn:"⚠ {n} amount(s) auto-corrected (written without a decimal point) using the price and rate.",edit:"Edit transfer",save:"Save",cancel:"Cancel",editfail:"Could not save the change.",editok:"Change saved.",edit_b:"Edit",dupq:"{n} duplicate transfer(s) found (same details, any date, or repeated in the message). OK = add them anyway, Cancel = skip them.",allskip:"All transfers are duplicates, nothing was added.",skipped:"{n} duplicate(s) skipped.",export:"Export",legal:"Terms & Privacy",nav_home:"Home",nav_list:"Transfers",nav_rep:"Reports",nav_acc:"Account",today:"Today",no_today:"No transfers today",recent:"Recent transfers",qa_add:"+ Paste message",search_b:"Search",rep_t:"Reports",p_today:"Today",p_7:"7 days",p_30:"30 days",p_all:"All",top_dest:"Top destinations",acc_t:"My account",sub_t:"Subscription",add_t:"Add transfers",list_add:"+ Add",net_off:"Offline. You are working on your saved data; pending changes ({n}) will be sent when Internet returns.",net_sync:"Sending {n} change(s)…",saved_local:"Saved on your phone; it will be sent when Internet returns.",no_cache:"No saved data for offline use. Sign in once while connected.",lo_pend:"Some changes have not been sent yet; signing out will delete them. Continue?"},
 ha:{title:"Mai tsara Aikawa",login:"Shiga",em:"Imel",pw:"Kalmar sirri (haruffa 6 ko fiye)",in:"Shiga",up:"Buɗe asusu",trial:"Sabon asusu yana samun kwana 7 na gwaji kyauta.",wall_t:"Biyan kuɗin ka ya ƙare",month:"wata",wall_p:"Aikawarka tana nan kuma za ta bayyana idan ka sabunta.",wall_pay:"Don biya ta NITA, aika <b dir=\"ltr\">{a}</b> CFA zuwa lamba <b dir=\"ltr\">91444445</b>, sannan ka aiko mana da imel ɗin asusunka don sabunta biyan.",out:"Fita",left:"Saura kwana {n} a biyan kuɗin ka",paste:"Liƙa saƙon aikawa a nan",date:"Kwanan wata",go:"Tsara saƙon",print:"Buga",search:"Bincika da suna, lamba ko kwanan wata",cnt:"Adadin aikawa",tam:"Jimillar kuɗi",trt:"Jimillar ƙima",cards:"Katuna",table:"Tebur",hint:"Liƙa saƙo sannan ka danna “Tsara saƙon”",nomatch:"Ba a sami sakamako ba",tr:"Aikawa",price:"Farashi",sender:"Mai aikawa",receiver:"Mai karɓa",num:"Lamba",amount:"Kuɗi",rate:"Ƙima",dest:"Wuri",datef:"Kwanan wata",total:"Jimilla",nofound:"Ba a sami aikawa ba. Tabbatar saƙon yana ɗauke da “Mai aikawa”, “Mai karɓa” da “Lamba”.",added:"An ƙara aikawa {n}.",savefail:"Ba a iya ajiyewa ba. Wataƙila biyan kuɗin ka ya ƙare.",loadfail:"Ba a iya lodawa ba.",delfail:"Ba a iya gogewa ba.",authfail:"Ba a iya shiga ba. Duba imel da kalmar sirri.",upfail:"Ba a iya buɗe asusu ba: ",upok:"An buɗe asusu. Buɗe hanyar tabbatarwa a imel ɗinka sannan ka shiga.",del:"Goge",pm:"Biyan wata-wata",py:"Biyan shekara",perm:"CFA / wata",pery:"CFA / shekara",nm:"bayan kwana 7 kyauta",save:"Ajiye CFA 2,000",ny:"kusan CFA 833 a wata",export:"Fitar",legal:"Sharuɗɗa da sirri"}
 };
 function t(k,n){var s=(L[lang]&&L[lang][k])||L.ar[k]||k;return n!=null?s.replace("{n}",n):s}
@@ -252,7 +313,7 @@ function cell(r,f){
   var v=r[f]||"";return f==="date"?v.replace(/-/g," / "):v;
 }
 var lastId="auth";
-function show(id){if(id!=="lgl")lastId=id;["auth","wall","app","adm","edt","lgl"].forEach(function(x){$(x).classList.toggle("hide",x!==id)})}
+function show(id){if(id!=="lgl")lastId=id;["auth","wall","app","adm","edt","lgl"].forEach(function(x){$(x).classList.toggle("hide",x!==id)});$("nav").classList.toggle("hide",id!=="app");document.body.classList.toggle("inapp",id==="app")}
 function setDays(){$("days").textContent=daysLeft==null?"":t("left",daysLeft)}
 
 var plan="monthly";try{plan=localStorage.getItem("plan")==="yearly"?"yearly":"monthly"}catch(e){}
@@ -263,7 +324,7 @@ function applyLang(){
   var d=document.documentElement;d.lang=lang;d.dir=lang==="ar"?"rtl":"ltr";document.title=t("title");
   qa("[data-t]").forEach(function(e){e.innerHTML=t(e.getAttribute("data-t"))});
   qa("[data-tp]").forEach(function(e){e.placeholder=t(e.getAttribute("data-tp"))});
-  $("plansA").innerHTML=plansHTML();$("plansW").innerHTML=plansHTML();$("wpay").innerHTML=t("wall_pay").replace("{a}",plan==="yearly"?"10 000":"1 000");
+  $("plansA").innerHTML=plansHTML();$("plansW").innerHTML=plansHTML();$("plansAcc").innerHTML=plansHTML();$("accPay").innerHTML=t("wall_pay").replace("{a}",plan==="yearly"?"10 000":"1 000");$("wpay").innerHTML=t("wall_pay").replace("{a}",plan==="yearly"?"10 000":"1 000");
   $("lang").value=lang;setDays();render();if(!$("lgl").classList.contains("hide"))renderLegal();
 }
 
@@ -390,6 +451,7 @@ function render(){
     h+='</tbody><tfoot><tr><td colspan="3">'+t("total")+'</td><td class="n">'+gl(A).join("<br>")+'</td><td class="n">'+gl(R).join("<br>")+'</td><td colspan="2"></td><td class="x"></td></tr></tfoot></table></div>';
   }
   $("list").innerHTML=h;
+  renderHome();renderReports();
 }
 
 var isAdmin=false,users=[];
@@ -572,7 +634,7 @@ $("go").onclick=async function(){
   var ops=rows.map(function(row){return {t:"ins",id:uuid(),row:row}});
   $("src").value="";
   $("msg").textContent=t("added",fresh.length)+(fresh.length<p.length?" "+t("skipped",p.length-fresh.length):"")+(navigator.onLine?"":" "+t("saved_local"));
-  await mutate(ops);
+  await mutate(ops);tabTo("list");
 };
 var editId=null,EF=["sender","receiver","num","amount","rate","price","dest"];
 function openEdit(id){
@@ -592,9 +654,61 @@ $("list").onclick=async function(e){
   var id=e.target.getAttribute("data-id");if(!id)return;
   await mutate({t:"del",id:id});
 };
+function todayStr(k){var d=new Date();if(k)d.setDate(d.getDate()-k);var z=function(x){return (x<10?"0":"")+x};return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate())}
+function agg(list){
+  var A={},R={},nfx=0;
+  list.forEach(function(r){
+    var a=amt(r);if(a.fx)nfx++;
+    if(a.n!=null){var o=A[a.u[0]]=A[a.u[0]]||{u:a.u,s:0};o.s+=a.n}
+    var b=sv(r.rate,"cfa");if(b.n!=null){var p=R[b.u[0]]=R[b.u[0]]||{u:b.u,s:0};p.s+=b.n}
+  });
+  return {A:A,R:R,nfx:nfx};
+}
+function renderHome(){
+  var td=todayStr(),list=data.filter(function(r){return r.date===td}),g=agg(list);
+  var h='<div class="hs"><small>'+t("today")+" · "+td.replace(/-/g," / ")+"</small>";
+  if(!list.length)h+='<div class="hn">'+t("no_today")+"</div>";
+  else{
+    var a=gl(g.A).join("<br>"),r=gl(g.R).join("<br>");
+    h+='<div class="hn"><b>'+list.length+"</b> "+t("tr")+"</div>"+(a?"<div>"+t("tam")+": "+a+"</div>":"")+(r?"<div>"+t("trt")+": "+r+"</div>":"");
+  }
+  $("homeSum").innerHTML=h+"</div>";
+  var x="";
+  data.slice(-5).reverse().forEach(function(r){
+    var a=amt(r);
+    x+='<div class="rc"><div><b>'+esc(r.sender||"—")+"</b> ← "+esc(r.receiver||"—")+'</div><div class="rcv">'+(a.raw?esc((a.fx?a.n.toFixed(3):a.raw)+" "+ul(a.u)):"")+" · "+esc((r.date||"").replace(/-/g," / "))+"</div></div>";
+  });
+  $("recent").innerHTML=x||'<div class="empty">'+t("hint")+"</div>";
+}
+var repP="0";
+function inPeriod(r,p){var d=r.date||"";if(p==="0")return d===todayStr();if(p==="7")return d>=todayStr(6);if(p==="30")return d>=todayStr(29);return true}
+function renderReports(){
+  var list=data.filter(function(r){return inPeriod(r,repP)}),g=agg(list);
+  var h='<div class="stats"><div class="stat"><b>'+list.length+"</b><span>"+t("cnt")+"</span></div></div>"+tot(t("tam"),g.A)+tot(t("trt"),g.R);
+  var c={};list.forEach(function(r){var k=(r.dest||"").trim()||"—";c[k]=(c[k]||0)+1});
+  var top=Object.keys(c).sort(function(a,b){return c[b]-c[a]}).slice(0,5);
+  if(top.length)h+='<div class="tot"><small>'+t("top_dest")+"</small>"+top.map(function(k){return esc(k)+' <b dir="ltr">'+c[k]+"</b>"}).join("<br>")+"</div>";
+  if(g.nfx)h+='<div class="tot"><small>'+t("fixn",g.nfx)+"</small></div>";
+  $("repBody").innerHTML=h;
+}
+var curTab="home";
+function tabTo(n){
+  curTab=n;
+  ["home","list","add","rep","acc"].forEach(function(k){$("v_"+k).classList.toggle("hide",k!==n)});
+  var hl=n==="add"?"list":n;
+  ["home","list","rep","acc"].forEach(function(k){$("nv_"+k).classList.toggle("on",k===hl)});
+  window.scrollTo(0,0);
+}
+["home","list","rep","acc"].forEach(function(k){$("nv_"+k).onclick=function(){tabTo(k)}});
+$("qa_add").onclick=function(){tabTo("add")};$("qa_add2").onclick=function(){tabTo("add")};
+$("qa_list").onclick=function(){tabTo("list")};
+$("qa_search").onclick=function(){tabTo("list");$("q").focus()};
+$("qa_ex").onclick=function(){$("ex").click()};
+$("lglBtn2").onclick=function(){$("lglBtn").click()};
+["0","7","30","all"].forEach(function(p){$("rp_"+p).onclick=function(){repP=p;["0","7","30","all"].forEach(function(k){$("rp_"+k).classList.toggle("on",k===p)});renderReports()}});
 function setView(v){view=v;$("t1").classList.toggle("on",v===1);$("t2").classList.toggle("on",v===2);render()}
 $("t1").onclick=function(){setView(1)};$("t2").onclick=function(){setView(2)};
-$("q").oninput=render;$("pr").onclick=function(){window.print()};
+var qt;$("q").oninput=function(){clearTimeout(qt);qt=setTimeout(render,150)};$("pr").onclick=function(){window.print()};
 $("lang").onchange=function(){lang=this.value;try{localStorage.setItem("lang",lang)}catch(e){}applyLang()};
 
 (function(){
